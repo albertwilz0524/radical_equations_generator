@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Radical Equations Master</title>
+    <!-- KaTeX for rendering LaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f0f8ff;
+            --card-bg: #ffffff;
+            --primary: #FF6B6B; /* Vibrant Red/Pink */
+            --secondary: #4ECDC4; /* Teal */
+            --tertiary: #FFE66D; /* Yellow */
+            --dark: #1A535C; /* Dark Slate */
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            background: var(--bg-color); 
+            background-image: radial-gradient(#4ECDC4 1px, transparent 1px);
+            background-size: 30px 30px;
+            margin: 0; padding: 20px; color: var(--dark); 
+        }
+        
+        .container { 
+            width: 100%; max-width: 950px; margin: 0 auto; 
+            background: var(--card-bg); padding: 30px; 
+            border-radius: 20px; box-shadow: var(--shadow); 
+            border-top: 8px solid var(--primary);
+        }
+        
+        h1 { text-align: center; color: var(--primary); font-size: 2.8em; font-weight: 900; margin-top: 0; margin-bottom: 20px; text-shadow: 2px 2px 0px rgba(255,107,107,0.2); }
+        
+        .tabs { display: flex; margin-bottom: 30px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .tab { flex: 1; text-align: center; padding: 18px 10px; cursor: pointer; font-weight: 700; font-size: 1.2em; background: #f7f9fa; color: #7f8c8d; transition: all 0.3s; }
+        .tab:hover { background: #e8f4f8; color: var(--secondary); }
+        .tab.active { background: var(--secondary); color: white; }
+        
+        .section { display: none; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .section.active { display: block; }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        
+        .control-panel { background: #fdfdfd; padding: 25px; border-radius: 15px; margin-bottom: 25px; border: 2px dashed #bdc3c7; }
+        .control-panel label.main-label { font-weight: 900; font-size: 1.2em; color: var(--dark); display: block; margin-bottom: 15px; }
+        
+        .checkbox-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+        .checkbox-label { display: flex; align-items: center; background: #fff; padding: 12px 18px; border: 2px solid #ecf0f1; border-radius: 10px; cursor: pointer; transition: 0.2s; font-weight: 700; font-size: 1.05em; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .checkbox-label:hover { border-color: var(--secondary); transform: translateX(5px); }
+        .checkbox-label input[type="checkbox"] { margin-right: 15px; width: 22px; height: 22px; cursor: pointer; accent-color: var(--secondary); }
+        
+        input[type="text"], input[type="number"], select { width: 100%; max-width: 400px; padding: 14px 20px; font-size: 18px; font-family: 'Nunito', sans-serif; font-weight: 700; border: 3px solid #ecf0f1; border-radius: 12px; outline: none; transition: border 0.3s; margin-bottom: 15px; background-color: #fff; }
+        input[type="text"]:focus, select:focus { border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.2); }
+        
+        .btn-center-wrapper { text-align: center; margin-top: 15px; }
+        
+        button { font-family: 'Nunito', sans-serif; padding: 16px 32px; border: none; background: var(--primary); color: white; border-radius: 12px; cursor: pointer; font-size: 1.1em; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s; box-shadow: 0 6px 0 #d9534f; }
+        button:hover { background: #ff5252; transform: translateY(2px); box-shadow: 0 4px 0 #d9534f; }
+        button:active { transform: translateY(6px); box-shadow: none; }
+        button:disabled { background: #bdc3c7; box-shadow: 0 6px 0 #95a5a6; cursor: not-allowed; transform: none; }
+        
+        .btn-success { background: var(--secondary); box-shadow: 0 6px 0 #3b9f98; }
+        .btn-success:hover { background: #45b8b0; box-shadow: 0 4px 0 #3b9f98; }
+        
+        .info-box { font-size: 1.1em; font-weight: 700; color: #856404; background: #fff3cd; border: 2px solid #ffeeba; border-radius: 10px; padding: 15px; text-align: center; margin-bottom: 25px; line-height: 1.5; }
+        .info-box span { color: var(--danger); font-weight: 900; }
+        
+        .problem-card { background: #fff; border: 4px solid var(--tertiary); border-radius: 15px; padding: 30px; text-align: center; margin-bottom: 25px; box-shadow: var(--shadow); }
+        .problem-tex { font-size: 2em; margin-bottom: 20px; color: var(--dark); padding: 10px; }
+        
+        .interaction-area { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .interaction-area input[type="text"] { text-align: center; max-width: 350px; }
+        
+        .status-msg { font-size: 1.4em; font-weight: 900; margin-top: 10px; text-align: center; min-height: 35px; }
+        
+        .solution-steps { background: #fdfdfd; padding: 25px; border-radius: 12px; margin-top: 25px; border-left: 6px solid var(--secondary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: none; text-align: left; }
+        .solution-steps h4 { margin-top: 0; color: var(--secondary); font-size: 1.4em; border-bottom: 2px dashed #ecf0f1; padding-bottom: 10px; font-weight: 900; }
+        .step-row { margin-bottom: 12px; font-size: 1.25em; overflow-x: auto; padding: 5px 0;}
+        
+        .test-question { border: 2px solid #ecf0f1; border-radius: 15px; padding: 25px; margin-bottom: 30px; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .test-question h3 { color: var(--secondary); margin-top: 0; font-weight: 900; }
+        
+        #testResultsHeader { text-align: center; background: #e8f4f8; padding: 30px; border-radius: 15px; margin-bottom: 30px; border: 4px solid var(--secondary); }
+        #testResultsHeader h2 { margin: 0 0 15px 0; color: var(--dark); font-size: 2.2em; font-weight: 900;}
+        
+        @media (max-width: 768px) {
+            .container { padding: 15px; border-radius: 10px; }
+            h1 { font-size: 2em; }
+            button { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ Radical Equations Master ✨</h1>
+    
+    <div class="tabs">
+        <div class="tab active" onclick="switchMode('practice')">🎯 Practice Mode</div>
+        <div class="tab" onclick="switchMode('test')">📝 Test Mode</div>
+    </div>
+    
+    <!-- Info Box -->
+    <div class="info-box">
+        💡 <strong>HOW TO ANSWER:</strong> All valid solutions are integers from -10 to 10.<br>
+        If there is one solution, just type the number (e.g., <code>5</code>).<br>
+        If there are two solutions, separate them with <span>OR</span> (e.g., <code>-2 OR 4</code>).<br>
+        If the equation has extraneous roots making it unsolvable, type <span>No solution</span>.
+    </div>
+
+    <!-- Practice Mode -->
+    <div id="practice-section" class="section active">
+        <div class="control-panel">
+            <label class="main-label">Select Equation Levels:</label>
+            <div class="checkbox-container" id="practiceTopics">
+                <label class="checkbox-label"><input type="checkbox" value="1" checked> Level 1: Linear Radical (e.g. √(ax+b) + c = d)</label>
+                <label class="checkbox-label"><input type="checkbox" value="2" checked> Level 2: Quadratic Radical (e.g. √(ax+b) + c = x + d)</label>
+                <label class="checkbox-label"><input type="checkbox" value="3" checked> Level 3: Scaled Linear (e.g. e√(ax+b) + c = d)</label>
+                <label class="checkbox-label"><input type="checkbox" value="4" checked> Level 4: Scaled Quadratic (e.g. e√(ax+b) + c = x + d)</label>
+                <label class="checkbox-label"><input type="checkbox" value="5" checked> Level 5: Double Radicals (e.g. √(ax+b) + √(cx+d) = K)</label>
+            </div>
+            <div class="btn-center-wrapper">
+                <button onclick="generatePracticeQuestion()">Generate Problem</button>
+            </div>
+        </div>
+        
+        <div id="practiceContent" style="display: none;">
+            <div class="problem-card">
+                <div id="practiceLevelBadge" style="display:inline-block; background:var(--tertiary); color:var(--dark); font-weight:bold; padding:5px 15px; border-radius:20px; margin-bottom:15px; font-size:0.9em;"></div>
+                <div class="problem-tex math" id="practiceProblemText"></div>
+                
+                <div class="interaction-area">
+                    <input type="text" id="practiceAns" placeholder="e.g. 5, -3 OR 2, No solution">
+                    <button id="practiceCheckBtn" class="btn-success" onclick="checkPracticeAnswer()">Submit Answer</button>
+                </div>
+            </div>
+            <p id="practiceMsg" class="status-msg"></p>
+            <div id="practiceSolution" class="solution-steps"></div>
+        </div>
+    </div>
+    
+    <!-- Test Mode -->
+    <div id="test-section" class="section">
+        <div id="testSetup" class="control-panel">
+            <label class="main-label">Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter your full name to begin">
+            
+            <label class="main-label" style="margin-top: 25px;">Select Test Levels:</label>
+            <div class="checkbox-container" id="testTopics">
+                <label class="checkbox-label"><input type="checkbox" value="1" checked> Level 1</label>
+                <label class="checkbox-label"><input type="checkbox" value="2" checked> Level 2</label>
+                <label class="checkbox-label"><input type="checkbox" value="3" checked> Level 3</label>
+                <label class="checkbox-label"><input type="checkbox" value="4" checked> Level 4</label>
+                <label class="checkbox-label"><input type="checkbox" value="5" checked> Level 5</label>
+            </div>
+
+            <label class="main-label" style="margin-top: 25px;">Multiplicity (Questions per Level):</label>
+            <select id="testMultiplier">
+                <option value="1">x1 (1 Question per selected level)</option>
+                <option value="2">x2</option>
+                <option value="3" selected>x3</option>
+                <option value="4">x4</option>
+                <option value="5">x5</option>
+            </select>
+            
+            <div class="btn-center-wrapper">
+                <button class="btn-success" onclick="startTest()">Start Exam 🚀</button>
+            </div>
+        </div>
+        
+        <div id="testContainer" style="display:none;"></div>
+    </div>
+</div>
+
+<script>
+    /* =========================================================================
+       MATH & EQUATION GENERATORS
+       ========================================================================= */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const randChoice = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    
+    function fmtLin(a, b) {
+        if (a === 0) return b.toString();
+        let ax = a === 1 ? "x" : (a === -1 ? "-x" : a + "x");
+        if (b === 0) return ax;
+        return ax + (b > 0 ? " + " + b : " - " + Math.abs(b));
+    }
+
+    function fmtPoly(a, b, c) { // ax^2 + bx + c
+        let res = "";
+        if (a !== 0) {
+            res += a === 1 ? "x^2" : (a === -1 ? "-x^2" : a + "x^2");
+        }
+        if (b !== 0) {
+            let bx = Math.abs(b) === 1 ? "x" : Math.abs(b) + "x";
+            if (res !== "") {
+                res += b > 0 ? " + " + bx : " - " + bx;
+            } else {
+                res += b > 0 ? bx : "-" + bx;
+            }
+        }
+        if (c !== 0) {
+            if (res !== "") {
+                res += c > 0 ? " + " + c : " - " + Math.abs(c);
+            } else {
+                res += c.toString();
+            }
+        }
+        if (res === "") res = "0";
+        return res;
+    }
+
+    function fmtSign(val) {
+        return val >= 0 ? '+ ' + val : '- ' + Math.abs(val);
+    }
+    
+    function fmtFactor(r) {
+        if (r === 0) return "x";
+        return `(x ${r < 0 ? '+ ' + Math.abs(r) : '- ' + r})`;
+    }
+
+    // LEVEL 1: \sqrt{ax+b} + c = d
+    function genL1() {
+        let r = randInt(-10, 10);
+        let D = randInt(-10, 10); // D = d-c
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = D*D - a*r;
+        let c = randInt(-10, 10);
+        let d = D + c;
+        
+        let expected = D >= 0 ? [r] :[];
+        let tex = `\\sqrt{${fmtLin(a, b)}} ${c >= 0 ? '+ '+c : '- '+Math.abs(c)} = ${d}`;
+        
+        let sol = `
+            <div class="step-row">Original Equation: $${tex}$</div>
+            <div class="step-row">Isolate the radical: $\\sqrt{${fmtLin(a, b)}} = ${d} ${c >= 0 ? '- '+c : '+ '+Math.abs(c)}$</div>
+            <div class="step-row">$\\sqrt{${fmtLin(a, b)}} = ${D}$</div>
+            <div class="step-row">Square both sides: $${fmtLin(a, b)} = (${D})^2$</div>
+            <div class="step-row">$${fmtLin(a, b)} = ${D*D}$</div>
+            <div class="step-row">$${fmtLin(a, 0)} = ${D*D - b}$</div>
+            <div class="step-row">Possible root: $x = ${r}$</div>
+        `;
+
+        let LHS_rad_inner = a*r + b;
+        let LHS_root = Math.round(Math.sqrt(LHS_rad_inner));
+        let final_LHS = LHS_root + c;
+        let status = (final_LHS === d) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+
+        sol += `
+            <br>
+            <div class="step-row"><strong>Check $x=${r}$:</strong></div>
+            <div class="step-row">$\\sqrt{${a}(${r}) ${fmtSign(b)}} ${fmtSign(c)} = ${d}$</div>
+            <div class="step-row">$\\sqrt{${a*r} ${fmtSign(b)}} ${fmtSign(c)} = ${d}$</div>
+            <div class="step-row">$\\sqrt{${LHS_rad_inner}} ${fmtSign(c)} = ${d}$</div>
+            <div class="step-row">$${LHS_root} ${fmtSign(c)} = ${d}$</div>
+            <div class="step-row">$${final_LHS} = ${d}$</div>
+            <div class="step-row">${status}</div>
+        `;
+        
+        return { level: 1, tex, expected, sol };
+    }
+
+    // LEVEL 2: \sqrt{ax+b} + c = x + d
+    function genL2() {
+        let K = randInt(-10, 10);
+        let r1 = randInt(-10, 10);
+        let r2;
+        do { r2 = randInt(-10, 10); } while(r2 === r1);
+        let S = r1 + r2, P = r1 * r2;
+        let a = 2*K + S;
+        if (a === 0) return genL2();
+        let b = K*K - P;
+        let c = randInt(-10, 10);
+        let d = K + c;
+        
+        let expected =[];
+        if (r1 + K >= 0) expected.push(r1);
+        if (r2 + K >= 0) expected.push(r2);
+        expected.sort((x,y)=>x-y);
+        
+        let RHS = fmtLin(1, d);
+        let tex = `\\sqrt{${fmtLin(a, b)}} ${c >= 0 ? '+ '+c : '- '+Math.abs(c)} = ${RHS}`;
+        
+        let sol = `
+            <div class="step-row">Original: $${tex}$</div>
+            <div class="step-row">Isolate radical: $\\sqrt{${fmtLin(a, b)}} = x ${K >= 0 ? '+ '+K : '- '+Math.abs(K)}$</div>
+            <div class="step-row">Square both sides: $${fmtLin(a, b)} = (x ${K >= 0 ? '+ '+K : '- '+Math.abs(K)})^2$</div>
+            <div class="step-row">$${fmtLin(a, b)} = ${fmtPoly(1, 2*K, K*K)}$</div>
+            <div class="step-row">Move terms to form a quadratic: $${fmtPoly(1, 2*K-a, K*K-b)} = 0$</div>
+            <div class="step-row">Factor: $${fmtFactor(r1)}${fmtFactor(r2)} = 0$</div>
+            <div class="step-row">Possible roots: $x = ${r1}$ and $x = ${r2}$</div>
+        `;
+
+        let roots = [...new Set([r1, r2])].sort((x,y)=>x-y);
+        roots.forEach(r => {
+            let LHS_rad_inner = a*r + b;
+            let LHS_root = Math.round(Math.sqrt(LHS_rad_inner));
+            let final_LHS = LHS_root + c;
+            let final_RHS = r + d;
+            let status = (final_LHS === final_RHS) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+
+            sol += `
+                <br>
+                <div class="step-row"><strong>Check $x=${r}$:</strong></div>
+                <div class="step-row">$\\sqrt{${a}(${r}) ${fmtSign(b)}} ${fmtSign(c)} = ${r} ${fmtSign(d)}$</div>
+                <div class="step-row">$\\sqrt{${a*r} ${fmtSign(b)}} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$\\sqrt{${LHS_rad_inner}} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${LHS_root} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${final_LHS} = ${final_RHS}$</div>
+                <div class="step-row">${status}</div>
+            `;
+        });
+        
+        return { level: 2, tex, expected, sol };
+    }
+
+    // LEVEL 3: e\sqrt{ax+b} + c = d (Shuffled)
+    function genL3() {
+        let r = randInt(-10, 10);
+        let V = randInt(-5, 5);
+        let e = randChoice([-5,-4,-3,-2,2,3,4,5]);
+        let D = e * V;
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = V*V - a*r;
+        let c = randInt(-10, 10);
+        
+        let expected = V >= 0 ? [r] :[];
+        let form = randInt(0, 1);
+        let tex = "";
+        if (form === 0) tex = `${e}\\sqrt{${fmtLin(a, b)}} ${c >= 0 ? '+ '+c : '- '+Math.abs(c)} = ${D + c}`;
+        else tex = `${c + D} = ${e}\\sqrt{${fmtLin(a, b)}} ${c >= 0 ? '+ '+c : '- '+Math.abs(c)}`;
+        
+        let sol = `
+            <div class="step-row">Original: $${tex}$</div>
+            <div class="step-row">Isolate radical term: $${e}\\sqrt{${fmtLin(a, b)}} = ${D}$</div>
+            <div class="step-row">Divide by ${e}: $\\sqrt{${fmtLin(a, b)}} = ${V}$</div>
+            <div class="step-row">Square both sides: $${fmtLin(a, b)} = (${V})^2$</div>
+            <div class="step-row">$${fmtLin(a, b)} = ${V*V}$</div>
+            <div class="step-row">$${fmtLin(a, 0)} = ${V*V - b}$</div>
+            <div class="step-row">Possible root: $x = ${r}$</div>
+        `;
+
+        let LHS_rad_inner = a*r + b;
+        let LHS_root = Math.round(Math.sqrt(LHS_rad_inner));
+        let final_LHS, final_RHS;
+        let status;
+
+        sol += `<br><div class="step-row"><strong>Check $x=${r}$:</strong></div>`;
+        if (form === 0) {
+            final_LHS = e * LHS_root + c;
+            final_RHS = D + c;
+            status = (final_LHS === final_RHS) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+            sol += `
+                <div class="step-row">$${e}\\sqrt{${a}(${r}) ${fmtSign(b)}} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${e}\\sqrt{${a*r} ${fmtSign(b)}} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${e}\\sqrt{${LHS_rad_inner}} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${e}(${LHS_root}) ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${e * LHS_root} ${fmtSign(c)} = ${final_RHS}$</div>
+                <div class="step-row">$${final_LHS} = ${final_RHS}$</div>
+                <div class="step-row">${status}</div>
+            `;
+        } else {
+            final_LHS = c + D;
+            final_RHS = e * LHS_root + c;
+            status = (final_LHS === final_RHS) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+            sol += `
+                <div class="step-row">$${final_LHS} = ${e}\\sqrt{${a}(${r}) ${fmtSign(b)}} ${fmtSign(c)}$</div>
+                <div class="step-row">$${final_LHS} = ${e}\\sqrt{${a*r} ${fmtSign(b)}} ${fmtSign(c)}$</div>
+                <div class="step-row">$${final_LHS} = ${e}\\sqrt{${LHS_rad_inner}} ${fmtSign(c)}$</div>
+                <div class="step-row">$${final_LHS} = ${e}(${LHS_root}) ${fmtSign(c)}$</div>
+                <div class="step-row">$${final_LHS} = ${e * LHS_root} ${fmtSign(c)}$</div>
+                <div class="step-row">$${final_LHS} = ${final_RHS}$</div>
+                <div class="step-row">${status}</div>
+            `;
+        }
+
+        return { level: 3, tex, expected, sol };
+    }
+
+    // LEVEL 4: e\sqrt{ax+b} + c = sx + d
+    function genL4() {
+        let attempts = 0;
+        while(attempts < 1000) {
+            let e = randChoice([-5,-4,-3,-2,2,3,4,5]);
+            let e2 = e*e;
+            let s = randChoice([1, -1]);
+            let K = randInt(-10, 10);
+            let r1 = randInt(-10, 10);
+            let r2;
+            do { r2 = randInt(-10, 10); } while(r2 === r1);
+            let S = r1 + r2, P = r1 * r2;
+            
+            if ((2*s*K + S) % e2 === 0 && (K*K - P) % e2 === 0) {
+                let a = (2*s*K + S) / e2;
+                let b = (K*K - P) / e2;
+                if (a !== 0) {
+                    let c = randInt(-10, 10);
+                    let d = K + c;
+                    
+                    let expected =[];
+                    let v1 = (s*r1 + K)/e;
+                    if (v1 >= 0 && (a*r1+b) >= 0 && Math.abs(Math.sqrt(a*r1+b) - v1) < 0.0001) expected.push(r1);
+                    let v2 = (s*r2 + K)/e;
+                    if (v2 >= 0 && (a*r2+b) >= 0 && Math.abs(Math.sqrt(a*r2+b) - v2) < 0.0001) expected.push(r2);
+                    expected.sort((x,y)=>x-y);
+                    
+                    let RHS = fmtLin(s, d);
+                    let tex = `${e}\\sqrt{${fmtLin(a, b)}} ${c >= 0 ? '+ '+c : '- '+Math.abs(c)} = ${RHS}`;
+                    
+                    let sol = `
+                        <div class="step-row">Original: $${tex}$</div>
+                        <div class="step-row">Isolate radical term: $${e}\\sqrt{${fmtLin(a, b)}} = ${fmtLin(s, K)}$</div>
+                        <div class="step-row">Square both sides: $${e2}(${fmtLin(a, b)}) = (${fmtLin(s, K)})^2$</div>
+                        <div class="step-row">$${fmtLin(e2*a, e2*b)} = ${fmtPoly(1, 2*s*K, K*K)}$</div>
+                        <div class="step-row">Form quadratic: $${fmtPoly(1, 2*s*K - e2*a, K*K - e2*b)} = 0$</div>
+                        <div class="step-row">Factor: $${fmtFactor(r1)}${fmtFactor(r2)} = 0$</div>
+                        <div class="step-row">Possible roots: $x = ${r1}$ and $x = ${r2}$</div>
+                    `;
+
+                    let roots = [...new Set([r1, r2])].sort((x,y)=>x-y);
+                    roots.forEach(r => {
+                        let LHS_rad_inner = a*r + b;
+                        let LHS_root = Math.round(Math.sqrt(LHS_rad_inner));
+                        let final_LHS = e * LHS_root + c;
+                        let final_RHS = s * r + d;
+                        let status = (final_LHS === final_RHS) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+                        
+                        let step1_RHS, step2_RHS;
+                        if (s === 1) {
+                            step1_RHS = `${r} ${fmtSign(d)}`;
+                            step2_RHS = `${r} ${fmtSign(d)}`;
+                        } else {
+                            step1_RHS = `-${r < 0 ? '('+r+')' : r} ${fmtSign(d)}`;
+                            step2_RHS = `${-r === 0 ? 0 : -r} ${fmtSign(d)}`;
+                        }
+
+                        sol += `
+                            <br>
+                            <div class="step-row"><strong>Check $x=${r}$:</strong></div>
+                            <div class="step-row">$${e}\\sqrt{${a}(${r}) ${fmtSign(b)}} ${fmtSign(c)} = ${step1_RHS}$</div>
+                            <div class="step-row">$${e}\\sqrt{${a*r} ${fmtSign(b)}} ${fmtSign(c)} = ${step2_RHS}$</div>
+                            <div class="step-row">$${e}\\sqrt{${LHS_rad_inner}} ${fmtSign(c)} = ${final_RHS}$</div>
+                            <div class="step-row">$${e}(${LHS_root}) ${fmtSign(c)} = ${final_RHS}$</div>
+                            <div class="step-row">$${e * LHS_root} ${fmtSign(c)} = ${final_RHS}$</div>
+                            <div class="step-row">$${final_LHS} = ${final_RHS}$</div>
+                            <div class="step-row">${status}</div>
+                        `;
+                    });
+                    
+                    return { level: 4, tex, expected, sol };
+                }
+            }
+            attempts++;
+        }
+        return genL3(); 
+    }
+
+    // LEVEL 5: \sqrt{ax+b} + \sqrt{ax+d} = K 
+    function genL5() {
+        let r = randInt(-10, 10);
+        let V1 = randInt(0, 5);
+        let V2 = randInt(0, 5);
+        let K = V1 + V2;
+        if (K === 0) return genL5(); 
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = V1*V1 - a*r;
+        let d = V2*V2 - a*r;
+        if (b === d) return genL5(); 
+        
+        let isExtraneous = Math.random() < 0.2; 
+        let displayK = isExtraneous ? -K : K;
+        let expected = isExtraneous ? [] :[r];
+        
+        let tex = `\\sqrt{${fmtLin(a, b)}} + \\sqrt{${fmtLin(a, d)}} = ${displayK}`;
+        
+        let sol = `<div class="step-row">Original: $${tex}$</div>`;
+        let M = (displayK*displayK + d - b) / (2*displayK);
+        
+        sol += `
+            <div class="step-row">Isolate one radical: $\\sqrt{${fmtLin(a, b)}} = ${displayK} - \\sqrt{${fmtLin(a, d)}}$</div>
+            <div class="step-row">Square both sides: $${fmtLin(a, b)} = (${displayK})^2 - 2(${displayK})\\sqrt{${fmtLin(a, d)}} + (${fmtLin(a, d)})$</div>
+            <div class="step-row">Simplify ($ax$ cancels!): $${b} = ${displayK*displayK+d} ${fmtSign(-2*displayK)}\\sqrt{${fmtLin(a, d)}}$</div>
+            <div class="step-row">Isolate radical: $${2*displayK}\\sqrt{${fmtLin(a, d)}} = ${displayK*displayK+d-b}$</div>
+            <div class="step-row">$\\sqrt{${fmtLin(a, d)}} = ${M}$</div>
+            <div class="step-row">Square: $${fmtLin(a, d)} = ${M*M}$</div>
+            <div class="step-row">$${fmtLin(a, 0)} = ${M*M - d}$</div>
+            <div class="step-row">Possible root: $x = ${r}$</div>
+        `;
+
+        let LHS1_rad_inner = a*r + b;
+        let LHS2_rad_inner = a*r + d;
+        let LHS1_root = Math.round(Math.sqrt(LHS1_rad_inner));
+        let LHS2_root = Math.round(Math.sqrt(LHS2_rad_inner));
+        let final_LHS = LHS1_root + LHS2_root;
+        let status = (final_LHS === displayK) ? `<strong style="color:var(--success)">VALID ROOT</strong>` : `<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>`;
+
+        sol += `
+            <br>
+            <div class="step-row"><strong>Check $x=${r}$:</strong></div>
+            <div class="step-row">$\\sqrt{${a}(${r}) ${fmtSign(b)}} + \\sqrt{${a}(${r}) ${fmtSign(d)}} = ${displayK}$</div>
+            <div class="step-row">$\\sqrt{${a*r} ${fmtSign(b)}} + \\sqrt{${a*r} ${fmtSign(d)}} = ${displayK}$</div>
+            <div class="step-row">$\\sqrt{${LHS1_rad_inner}} + \\sqrt{${LHS2_rad_inner}} = ${displayK}$</div>
+            <div class="step-row">$${LHS1_root} + ${LHS2_root} = ${displayK}$</div>
+            <div class="step-row">$${final_LHS} = ${displayK}$</div>
+            <div class="step-row">${status}</div>
+        `;
+
+        return { level: 5, tex, expected, sol };
+    }
+
+    const generators = { "1": genL1, "2": genL2, "3": genL3, "4": genL4, "5": genL5 };
+
+    /* =========================================================================
+       APP LOGIC
+       ========================================================================= */
+    let currentMode = 'practice';
+    let practiceData = null, practiceTries = 0;
+    let testData =[], testStartTime = null, testEndTime = null, testScore = 0;
+
+    function renderMath() {
+        document.querySelectorAll('.math').forEach(el => {
+            let t = el.getAttribute('data-tex') || el.innerText;
+            if(t) katex.render(t, el, {throwOnError: false, displayMode: true});
+        });
+        document.querySelectorAll('.step-row').forEach(el => {
+            renderMathInElement(el);
+        });
+    }
+
+    function renderMathInElement(el) {
+        let html = el.innerHTML;
+        html = html.replace(/\$(.*?)\$/g, (match, tex) => {
+            try { return katex.renderToString(tex, {throwOnError: false}); } 
+            catch(e) { return match; }
+        });
+        el.innerHTML = html;
+    }
+
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab')[mode === 'practice' ? 0 : 1].classList.add('active');
+        document.getElementById(mode + '-section').classList.add('active');
+    }
+
+    function parseUserAnswer(str) {
+        str = str.trim().toLowerCase();
+        if (str === "no solution" || str === "none") return[];
+        let parts = str.split(/\s+or\s+/);
+        let ans =[];
+        for (let p of parts) {
+            let n = parseInt(p.trim());
+            if (!isNaN(n)) ans.push(n);
+        }
+        return ans.sort((a,b) => a-b);
+    }
+
+    function isAnswerCorrect(userArr, expArr) {
+        if (userArr.length !== expArr.length) return false;
+        for(let i=0; i<userArr.length; i++) {
+            if (userArr[i] !== expArr[i]) return false;
+        }
+        return true;
+    }
+
+    // --- PRACTICE MODE ---
+    function generatePracticeQuestion() {
+        let selected = Array.from(document.querySelectorAll('#practiceTopics input:checked')).map(cb => cb.value);
+        if (selected.length === 0) return alert("Please select at least one level.");
+        
+        let lvl = randChoice(selected);
+        practiceData = generators[lvl]();
+        practiceTries = 0;
+        
+        document.getElementById('practiceContent').style.display = 'block';
+        document.getElementById('practiceLevelBadge').innerText = `Level ${practiceData.level}`;
+        document.getElementById('practiceProblemText').setAttribute('data-tex', practiceData.tex);
+        document.getElementById('practiceAns').value = '';
+        document.getElementById('practiceAns').disabled = false;
+        document.getElementById('practiceCheckBtn').disabled = false;
+        document.getElementById('practiceMsg').innerHTML = '';
+        document.getElementById('practiceSolution').style.display = 'none';
+        
+        renderMath();
+    }
+
+    function checkPracticeAnswer() {
+        let val = document.getElementById('practiceAns').value;
+        if (val.trim() === '') return;
+        
+        let userArr = parseUserAnswer(val);
+        let correct = isAnswerCorrect(userArr, practiceData.expected);
+        
+        if (correct) {
+            document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--success);">✨ Brilliant! That is Correct! ✨</span>';
+            showPracticeSolution();
+        } else {
+            practiceTries++;
+            if (practiceTries === 1) {
+                document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--danger);">Not quite right. Give it another try! 🧐</span>';
+            } else {
+                document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--danger);">Incorrect. Let\'s look at the step-by-step solution! 👇</span>';
+                showPracticeSolution();
+            }
+        }
+    }
+
+    function showPracticeSolution() {
+        document.getElementById('practiceAns').disabled = true;
+        document.getElementById('practiceCheckBtn').disabled = true;
+        let sol = document.getElementById('practiceSolution');
+        sol.style.display = 'block';
+        
+        let expectedStr = practiceData.expected.length === 0 ? "No solution" : practiceData.expected.join(" OR ");
+        sol.innerHTML = `<h4>Detailed Solution</h4>${practiceData.sol}<div class="step-row" style="margin-top:15px; font-weight:bold; background:var(--tertiary); padding:10px; border-radius:8px;">Final Answer: ${expectedStr}</div>`;
+        renderMathInElement(sol);
+    }
+
+    // --- TEST MODE ---
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) { 
+            const j = Math.floor(Math.random() * (i + 1)); 
+            [arr[i], arr[j]] = [arr[j], arr[i]]; 
+        } 
+        return arr;
+    }
+
+    function startTest() {
+        let name = document.getElementById('studentName').value.trim();
+        if (!name) return alert("Please enter your name!");
+        
+        let selected = Array.from(document.querySelectorAll('#testTopics input:checked')).map(cb => cb.value);
+        if (selected.length === 0) return alert("Please select at least one test level.");
+        
+        let multiplier = parseInt(document.getElementById('testMultiplier').value, 10);
+        testData =[];
+        
+        selected.forEach(lvl => {
+            for (let i = 0; i < multiplier; i++) {
+                testData.push(generators[lvl]());
+            }
+        });
+        
+        shuffleArray(testData);
+        testStartTime = new Date();
+        
+        let html = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h2 style="margin:0; color:var(--dark);">Exam in Progress ⏳</h2>
+            <button class="btn-danger" style="background:var(--danger); padding:10px 20px; margin:0; font-size:1em;" onclick="resetTest()">Abort</button>
+        </div>`;
+        
+        testData.forEach((q, i) => {
+            html += `
+            <div class="test-question" id="test-q-${i}">
+                <h3>Question ${i+1} <span style="font-size:0.7em; color:#7f8c8d; font-weight:normal;">(Level ${q.level})</span></h3>
+                <div class="problem-tex math" data-tex="${q.tex}"></div>
+                <div style="text-align:center;">
+                    <input type="text" id="test-ans-${i}" placeholder="Your Answer (e.g. 5, -2 OR 3, No solution)">
+                </div>
+                <div id="test-res-${i}" class="solution-steps"></div>
+            </div>`;
+        });
+        
+        html += `<div style="text-align:center;"><button class="btn-success" id="submitTestBtn" onclick="submitTest()">Submit Exam 🏁</button></div>`;
+        
+        document.getElementById('testContainer').innerHTML = html;
+        document.getElementById('testSetup').style.display = 'none';
+        document.getElementById('testContainer').style.display = 'block';
+        renderMath();
+    }
+
+    function resetTest() {
+        if (!confirm("Quit current test?")) return;
+        document.getElementById('testSetup').style.display = 'block';
+        document.getElementById('testContainer').style.display = 'none';
+        document.getElementById('testContainer').innerHTML = ''; 
+    }
+
+    function submitTest() {
+        if (!confirm("Are you ready to submit?")) return;
+        testEndTime = new Date();
+        testScore = 0;
+        
+        testData.forEach((q, i) => {
+            let inputEl = document.getElementById(`test-ans-${i}`);
+            let val = inputEl.value;
+            let userArr = parseUserAnswer(val);
+            let isCorrect = isAnswerCorrect(userArr, q.expected);
+            
+            if (isCorrect) testScore++;
+            inputEl.disabled = true;
+            
+            let res = document.getElementById(`test-res-${i}`);
+            res.style.display = 'block';
+            res.style.borderLeftColor = isCorrect ? 'var(--success)' : 'var(--danger)';
+            
+            let expStr = q.expected.length === 0 ? "No solution" : q.expected.join(" OR ");
+            let userStr = val.trim() === '' ? "(Empty)" : val;
+            
+            res.innerHTML = `
+                <p style="font-size:1.2em; margin-bottom:5px;"><strong>Your Answer:</strong> ${userStr} ${isCorrect ? '✅' : '❌'}</p>
+                <p style="font-size:1.2em; margin-top:0; color:${isCorrect ? 'var(--success)' : 'var(--danger)'}"><strong>Expected:</strong> ${expStr}</p>
+                <hr style="border:1px dashed #ecf0f1; margin: 15px 0;">
+                <h4>Step-by-Step Solution</h4>
+                ${q.sol}
+            `;
+            renderMathInElement(res);
+        });
+        
+        document.getElementById('submitTestBtn').style.display = 'none';
+        
+        let header = document.createElement('div');
+        header.id = 'testResultsHeader';
+        header.innerHTML = `
+            <h2>Exam Completed! 🎉</h2>
+            <h3 style="color:var(--primary); font-size:2em; margin-top:0;">Score: ${testScore} / ${testData.length}</h3>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button onclick="viewCertificate()" style="background:var(--dark); box-shadow:0 6px 0 #0d2f35;">Download Certificate 🎓</button>
+                <button onclick="resetTest()">Start New Test 🔄</button>
+            </div>
+        `;
+        document.getElementById('testContainer').prepend(header);
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function viewCertificate() {
+        let name = document.getElementById('studentName').value.trim() || "Student";
+        
+        let canvas = document.createElement('canvas');
+        canvas.width = 900; canvas.height = 650;
+        let ctx = canvas.getContext('2d');
+        
+        // Background
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Border styling
+        ctx.lineWidth = 15;
+        ctx.strokeStyle = "#4ECDC4";
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "#FF6B6B";
+        ctx.strokeRect(35, 35, canvas.width - 70, canvas.height - 70);
+        
+        // Embellishments
+        ctx.fillStyle = "#FFE66D";
+        ctx.beginPath(); ctx.arc(80, 80, 20, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(canvas.width-80, 80, 20, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(80, canvas.height-80, 20, 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(canvas.width-80, canvas.height-80, 20, 0, Math.PI*2); ctx.fill();
+        
+        ctx.textAlign = "center";
+        
+        // Title
+        ctx.fillStyle = "#FF6B6B";
+        ctx.font = "bold 55px Arial";
+        ctx.fillText("CERTIFICATE OF MASTERY", canvas.width/2, 130);
+        
+        ctx.fillStyle = "#1A535C";
+        ctx.font = "italic 26px Arial";
+        ctx.fillText("This proudly certifies that", canvas.width/2, 220);
+        
+        // Name
+        ctx.fillStyle = "#4ECDC4";
+        ctx.font = "bold 50px Arial";
+        ctx.fillText(name.toUpperCase(), canvas.width/2, 290);
+        
+        // Body
+        ctx.fillStyle = "#1A535C";
+        ctx.font = "24px Arial";
+        ctx.fillText("has successfully completed the Radical Equations Assessment", canvas.width/2, 360);
+        
+        // Score Badge
+        ctx.fillStyle = "#FFE66D";
+        ctx.beginPath(); ctx.roundRect(canvas.width/2 - 150, 410, 300, 60, 30); ctx.fill();
+        ctx.fillStyle = "#1A535C";
+        ctx.font = "bold 30px Arial";
+        ctx.fillText(`Score: ${testScore} / ${testData.length}`, canvas.width/2, 450);
+        
+        // Dates
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#7f8c8d";
+        ctx.font = "18px Arial";
+        ctx.fillText(`Started: ${testStartTime.toLocaleString()}`, 100, 550);
+        ctx.fillText(`Finished: ${testEndTime.toLocaleString()}`, 100, 580);
+        
+        let link = document.createElement('a');
+        link.download = `Radical_Mastery_${name.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }
+</script>
+
+</body>
+</html>
