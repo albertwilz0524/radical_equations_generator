@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Radical Equations Master</title>
+    <!-- KaTeX for rendering LaTeX -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --surface: #ffffff;
+            --surface-muted: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text-main: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --green: #10b981;
+            --green-hover: #059669;
+            --teal: #14b8a6;
+            --teal-hover: #0d9488;
+            --blue: #0284c7;
+            --blue-hover: #0369a1;
+            --coral: #fb7185;
+            --coral-hover: #f43f5e;
+            --gold: #f59e0b;
+            --gold-dark: #d97706;
+            --gold-bg: #fffbeb;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 28px 20px 60px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        /* Header Title */
+        h1.app-title {
+            text-align: center;
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0 0 22px 0;
+            letter-spacing: -0.025em;
+        }
+
+        /* Underline Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1.5px solid var(--border);
+            margin-bottom: 28px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-muted);
+            position: relative;
+            transition: color 0.2s ease;
+            user-select: none;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1.5px;
+            height: 2.5px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.22s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Top Bar inside Practice Mode */
+        .practice-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .status-pills {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-main);
+            user-select: none;
+        }
+
+        .sound-pill {
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .sound-pill:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-muted);
+        }
+
+        .trophy-pill {
+            padding: 6px 14px;
+            gap: 8px;
+        }
+
+        .trophy-slot {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            transition: transform 0.25s ease;
+        }
+
+        .trophy-slot.unlocked {
+            animation: trophyPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .trophy-slot:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes trophyPop {
+            0% { transform: scale(0.7); }
+            60% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        .stars-pill {
+            border: 2px solid var(--gold);
+            background: var(--gold-bg);
+            color: var(--gold-dark);
+            font-size: 1.02rem;
+            font-weight: 800;
+            padding: 6px 16px;
+        }
+
+        /* Action Buttons Row */
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .pill-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(0.95);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+        }
+
+        .pill-btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-green { background: var(--green); }
+        .btn-teal { background: var(--teal); }
+        .btn-blue { background: var(--blue); }
+        .btn-coral { background: var(--coral); }
+        .btn-indigo { background: var(--primary); }
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1.5px solid var(--border);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            filter: none;
+        }
+
+        /* Level Cards Grid */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .level-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 24px 18px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 158px;
+        }
+
+        .level-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .level-card.mastered {
+            border-color: #fde68a;
+            background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%);
+        }
+
+        .level-card.mastered:hover {
+            border-color: var(--gold);
+        }
+
+        .level-eyebrow {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .level-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.35;
+            margin-bottom: 6px;
+        }
+
+        .level-formula {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            min-height: 24px;
+        }
+
+        .card-stars {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .star-svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.2s ease;
+        }
+
+        .star-svg.earned {
+            filter: drop-shadow(0 1px 2px rgba(245, 158, 11, 0.35));
+        }
+
+        /* Practice Workspace View */
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .info-banner {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            background: var(--surface-muted);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 18px;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        .info-banner strong {
+            color: var(--text-main);
+        }
+
+        .info-banner code {
+            background: #e2e8f0;
+            color: var(--text-main);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.88em;
+        }
+
+        .problem-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 26px 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .problem-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 800;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 0.86rem;
+        }
+
+        .problem-tex {
+            font-size: 1.85rem;
+            margin: 18px 0 24px;
+            color: var(--text-main);
+            padding: 8px 4px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .interaction-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            max-width: 420px;
+            padding: 13px 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-strong);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+        }
+
+        input[type="text"]:disabled {
+            background: var(--surface-muted);
+            color: var(--text-secondary);
+        }
+
+        .interaction-area input[type="text"] {
+            text-align: center;
+            max-width: 440px;
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary, .btn-secondary {
+            font-family: inherit;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: var(--green-hover);
+            transform: translateY(-1px);
+        }
+
+        .status-msg {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin: 14px 0 4px;
+            text-align: center;
+            min-height: 28px;
+        }
+
+        /* Solution Box */
+        .solution-steps {
+            background: var(--surface-muted);
+            padding: 24px;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1.5px solid var(--border);
+            border-left: 5px solid var(--primary);
+            display: none;
+            text-align: left;
+            overflow: hidden;
+        }
+
+        .solution-steps h4 {
+            margin: 0 0 18px 0;
+            color: var(--primary);
+            font-size: 1.12rem;
+            font-weight: 800;
+            border-bottom: 1.5px dashed var(--border);
+            padding-bottom: 10px;
+        }
+
+        .step-row-flex {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+            font-size: 1.06rem;
+            align-items: flex-start;
+        }
+
+        .step-label {
+            width: 34%;
+            padding-right: 16px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .step-math {
+            width: 66%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            padding-bottom: 4px;
+        }
+
+        .check-title {
+            font-size: 1.06rem;
+            margin-top: 22px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .check-math {
+            font-size: 1.06rem;
+            margin-bottom: 5px;
+            padding-left: 34%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            padding-bottom: 4px;
+        }
+
+        .final-answer-box {
+            margin-top: 18px;
+            font-weight: 800;
+            font-size: 1.08rem;
+            background: var(--primary-soft);
+            border: 1.5px solid #c7d2fe;
+            padding: 13px 16px;
+            border-radius: 10px;
+            color: var(--primary);
+        }
+
+        /* Test Mode */
+        .control-panel {
+            background: var(--surface);
+            padding: 26px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .control-panel label.main-label {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            background: var(--surface-muted);
+            padding: 12px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            font-weight: 600;
+            font-size: 0.93rem;
+            color: var(--text-main);
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .test-question {
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            background: var(--surface);
+            overflow: hidden;
+        }
+
+        .test-question h3 {
+            color: var(--primary);
+            margin: 0 0 10px 0;
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        #testResultsHeader {
+            text-align: center;
+            background: var(--primary-soft);
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1.5px solid #c7d2fe;
+        }
+
+        #testResultsHeader h2 {
+            margin: 0 0 8px 0;
+            color: var(--text-main);
+            font-size: 1.75rem;
+            font-weight: 800;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--text-main);
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+            z-index: 9999;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .levels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 18px 14px 48px;
+            }
+            h1.app-title {
+                font-size: 1.8rem;
+            }
+            .levels-grid, .checkbox-grid {
+                grid-template-columns: 1fr;
+            }
+            .problem-tex {
+                font-size: 1.35rem;
+            }
+            .step-row-flex {
+                flex-direction: column;
+                margin-bottom: 12px;
+            }
+            .step-label {
+                width: 100%;
+                margin-bottom: 4px;
+                font-size: 0.88rem;
+                color: var(--text-muted);
+            }
+            .step-math {
+                width: 100%;
+                padding-left: 8px;
+            }
+            .check-math {
+                padding-left: 8px;
+            }
+            .btn-row {
+                width: 100%;
+            }
+            .btn-row button {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="app-title">Radical Equations Master</h1>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchMode('practice')">Practice Mode</div>
+        <div class="tab" onclick="switchMode('test')">Test Mode</div>
+    </div>
+
+    <!-- Practice Mode -->
+    <div id="practice-section" class="section active">
+        <!-- Level Selection Dashboard -->
+        <div id="practiceDashboard">
+            <div class="practice-top-row">
+                <h2 class="section-heading">Select a Level</h2>
+                <div class="status-pills" id="dashboardStatusPills"></div>
+            </div>
+
+            <div class="action-row">
+                <div class="action-group">
+                    <button class="pill-btn btn-green" onclick="startRandomPractice([1,2,3,4,5,6], 'Random All Levels')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+                        Random All
+                    </button>
+                    <button class="pill-btn btn-teal" onclick="startRandomPractice([1,2,3,4], 'Random Single Radicals')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+                        Random Single Radicals
+                    </button>
+                    <button class="pill-btn btn-blue" onclick="startRandomPractice([5,6], 'Random Double Radicals')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="12" r="1.3" fill="currentColor"/></svg>
+                        Random Double Radicals
+                    </button>
+                </div>
+                <button class="pill-btn btn-coral" onclick="resetProgressData()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                    Reset Data
+                </button>
+            </div>
+
+            <div class="levels-grid" id="levelsGrid"></div>
+        </div>
+
+        <!-- Active Practice Workspace -->
+        <div id="practiceWorkspace" style="display: none;">
+            <div class="workspace-header">
+                <button class="pill-btn btn-outline" onclick="backToLevels()">
+                    &larr; Back to Levels
+                </button>
+                <div class="status-pills" id="workspaceStatusPills"></div>
+            </div>
+
+            <div class="info-banner">
+                <strong>How to Answer:</strong> All valid solutions are integers from <code>-10</code> to <code>10</code>.
+                For one solution, enter the number (e.g., <code>5</code>).
+                For two solutions, separate with <code>OR</code> (e.g., <code>-2 OR 4</code>).
+                If there are only extraneous roots, type <code>No solution</code>.
+                Leave blank and press <strong>Submit Answer</strong> to immediately review the step-by-step solution.
+            </div>
+
+            <div class="problem-card">
+                <div class="problem-meta">
+                    <span class="level-badge" id="practiceLevelBadge"></span>
+                    <div class="card-stars" id="practiceLevelStars"></div>
+                </div>
+                <div class="problem-tex math" id="practiceProblemText"></div>
+
+                <div class="interaction-area">
+                    <input type="text" id="practiceAns" placeholder="e.g. 5, -2 OR 4, No solution (or leave blank to review)">
+                    <div class="btn-row">
+                        <button id="practiceCheckBtn" class="btn-primary" onclick="practiceEval()">Submit Answer</button>
+                        <button id="practiceNextBtn" class="btn-secondary" onclick="generatePracticeQuestion()">Next Problem &rarr;</button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="practiceMsg" class="status-msg"></p>
+            <div id="practiceSolution" class="solution-steps"></div>
+        </div>
+    </div>
+
+    <!-- Test Mode -->
+    <div id="test-section" class="section">
+        <div class="info-banner">
+            <strong>Exam Answer Format:</strong> All valid solutions are integers from <code>-10</code> to <code>10</code>.
+            Type a single integer (e.g., <code>5</code>), two integers separated by <code>OR</code> (e.g., <code>-2 OR 4</code>), or <code>No solution</code>.
+        </div>
+
+        <div id="testSetup" class="control-panel">
+            <label class="main-label" for="studentName">Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter your full name to begin" style="margin-bottom: 22px;">
+
+            <label class="main-label">Select Test Levels</label>
+            <div class="checkbox-grid" id="testTopics">
+                <label class="checkbox-label"><input type="checkbox" value="1" checked> Level 1: Linear Radical</label>
+                <label class="checkbox-label"><input type="checkbox" value="2" checked> Level 2: Scaled Linear Radical</label>
+                <label class="checkbox-label"><input type="checkbox" value="3" checked> Level 3: Quadratic Radical</label>
+                <label class="checkbox-label"><input type="checkbox" value="4" checked> Level 4: Scaled Quadratic Radical</label>
+                <label class="checkbox-label"><input type="checkbox" value="5" checked> Level 5: Linear Double Radical</label>
+                <label class="checkbox-label"><input type="checkbox" value="6" checked> Level 6: Quadratic Double Radical</label>
+            </div>
+
+            <label class="main-label" for="testMultiplier">Multiplicity (Questions per Level)</label>
+            <select id="testMultiplier" style="margin-bottom: 22px;">
+                <option value="1">x1 (1 Question per selected level)</option>
+                <option value="2">x2</option>
+                <option value="3" selected>x3</option>
+                <option value="4">x4</option>
+                <option value="5">x5</option>
+            </select>
+
+            <div>
+                <button class="btn-primary" onclick="startTest()">Start Exam</button>
+            </div>
+        </div>
+
+        <div id="testContainer" style="display:none;"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    /* =========================================================================
+       LEVEL METADATA & PERSISTENCE (STARS, TROPHIES, SOUND)
+       ========================================================================= */
+    const LEVELS = [
+        { id: 1, name: "Linear Radical", formula: "\\sqrt{ax+b} + c = d" },
+        { id: 2, name: "Scaled Linear Radical", formula: "e\\sqrt{ax+b} + c = d" },
+        { id: 3, name: "Quadratic Radical", formula: "\\sqrt{ax+b} + c = x + d" },
+        { id: 4, name: "Scaled Quadratic Radical", formula: "e\\sqrt{ax+b} + c = sx + d" },
+        { id: 5, name: "Linear Double Radical", formula: "\\sqrt{ax+b} \\pm \\sqrt{ax+d} = K" },
+        { id: 6, name: "Quadratic Double Radical", formula: "\\sqrt{ax+b} \\pm \\sqrt{cx+d} = K" }
+    ];
+
+    const MAX_STARS_PER_LEVEL = 3;
+    const TOTAL_MAX_STARS = LEVELS.length * MAX_STARS_PER_LEVEL; // 18
+    const STORAGE_KEY = 'radical_equations_master_v2';
+
+    let progress = {
+        stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+        soundOn: true
+    };
+
+    function loadProgress() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.stars) {
+                    LEVELS.forEach(l => {
+                        const val = parseInt(parsed.stars[l.id], 10);
+                        progress.stars[l.id] = isNaN(val) ? 0 : Math.max(0, Math.min(MAX_STARS_PER_LEVEL, val));
+                    });
+                }
+                if (typeof parsed.soundOn === 'boolean') {
+                    progress.soundOn = parsed.soundOn;
+                }
+            }
+        } catch (e) {}
+    }
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        } catch (e) {}
+    }
+
+    function getTotalStars() {
+        return LEVELS.reduce((sum, l) => sum + (progress.stars[l.id] || 0), 0);
+    }
+
+    /* =========================================================================
+       WEB AUDIO SOUND EFFECTS
+       ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+        if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        return audioCtx;
+    }
+
+    function playTone(freq, startOffset, duration, type = 'sine', gainVal = 0.12) {
+        if (!progress.soundOn) return;
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+    }
+
+    function playSound(kind) {
+        if (!progress.soundOn) return;
+        if (kind === 'correct') {
+            playTone(523.25, 0, 0.14, 'triangle', 0.13);
+            playTone(659.25, 0.09, 0.16, 'triangle', 0.13);
+            playTone(783.99, 0.18, 0.24, 'triangle', 0.14);
+        } else if (kind === 'trophy') {
+            playTone(523.25, 0, 0.14, 'triangle', 0.14);
+            playTone(659.25, 0.1, 0.14, 'triangle', 0.14);
+            playTone(783.99, 0.2, 0.16, 'triangle', 0.15);
+            playTone(1046.5, 0.32, 0.38, 'triangle', 0.16);
+        } else if (kind === 'wrong') {
+            playTone(240, 0, 0.16, 'sawtooth', 0.07);
+            playTone(195, 0.12, 0.2, 'sawtooth', 0.07);
+        } else if (kind === 'reveal') {
+            playTone(440, 0, 0.12, 'sine', 0.08);
+            playTone(554.37, 0.08, 0.14, 'sine', 0.08);
+        }
+    }
+
+    function toggleSound() {
+        progress.soundOn = !progress.soundOn;
+        saveProgress();
+        renderStatusPills();
+        if (progress.soundOn) playTone(587.33, 0, 0.1, 'sine', 0.08);
+    }
+
+    /* =========================================================================
+       SVG ICONS FOR STARS & TROPHIES
+       ========================================================================= */
+    function starSVG(filled, size = 22) {
+        if (filled) {
+            return `<svg class="star-svg earned" style="width:${size}px;height:${size}px" viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+        }
+        return `<svg class="star-svg" style="width:${size}px;height:${size}px" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    }
+
+    function trophySVG(tier, unlocked) {
+        const palettes = {
+            bronze: { fill: '#d97706', stroke: '#92400e', accent: '#f59e0b', label: 'Bronze Trophy (6 Stars)' },
+            silver: { fill: '#cbd5e1', stroke: '#475569', accent: '#f1f5f9', label: 'Silver Trophy (12 Stars)' },
+            gold:   { fill: '#fbbf24', stroke: '#b45309', accent: '#fef08a', label: 'Gold Trophy (18 Stars)' }
+        };
+        const p = palettes[tier];
+        const fill = unlocked ? p.fill : '#e2e8f0';
+        const stroke = unlocked ? p.stroke : '#94a3b8';
+        const statusText = unlocked ? `${p.label} - Unlocked!` : `${p.label} - Locked`;
+
+        return `
+        <span class="trophy-slot ${unlocked ? 'unlocked' : ''}" title="${statusText}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" fill="${fill}" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 12H7" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+        </span>`;
+    }
+
+    function soundIconSVG(on) {
+        if (on) {
+            return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        }
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+    }
+
+    function buildStatusPillsHTML() {
+        const total = getTotalStars();
+        const hasBronze = total >= 6;
+        const hasSilver = total >= 12;
+        const hasGold = total >= 18;
+
+        return `
+            <button type="button" class="pill sound-pill" onclick="toggleSound()">
+                ${soundIconSVG(progress.soundOn)}
+                <span>${progress.soundOn ? 'Sound On' : 'Sound Off'}</span>
+            </button>
+            <div class="pill trophy-pill">
+                ${trophySVG('bronze', hasBronze)}
+                ${trophySVG('silver', hasSilver)}
+                ${trophySVG('gold', hasGold)}
+            </div>
+            <div class="pill stars-pill" title="Total Stars Earned">
+                ${starSVG(true, 19)}
+                <span>${total} / ${TOTAL_MAX_STARS}</span>
+            </div>
+        `;
+    }
+
+    function renderStatusPills() {
+        const html = buildStatusPillsHTML();
+        const dash = document.getElementById('dashboardStatusPills');
+        const work = document.getElementById('workspaceStatusPills');
+        if (dash) dash.innerHTML = html;
+        if (work) work.innerHTML = html;
+    }
+
+    function renderLevelCards() {
+        const grid = document.getElementById('levelsGrid');
+        grid.innerHTML = LEVELS.map(lvl => {
+            const count = progress.stars[lvl.id] || 0;
+            let starsHTML = '';
+            for (let i = 1; i <= MAX_STARS_PER_LEVEL; i++) {
+                starsHTML += starSVG(i <= count, 22);
+            }
+            return `
+                <div class="level-card ${count >= MAX_STARS_PER_LEVEL ? 'mastered' : ''}" onclick="selectSingleLevel(${lvl.id})">
+                    <div>
+                        <div class="level-eyebrow">Level ${lvl.id}</div>
+                        <div class="level-title">${lvl.name}</div>
+                        <div class="level-formula card-math" data-tex="${lvl.formula}"></div>
+                    </div>
+                    <div class="card-stars">${starsHTML}</div>
+                </div>
+            `;
+        }).join('');
+
+        renderCardFormulas();
+    }
+
+    function renderCardFormulas() {
+        if (typeof katex === 'undefined') return;
+        document.querySelectorAll('.card-math').forEach(el => {
+            const t = el.getAttribute('data-tex');
+            if (t) katex.render(t, el, { throwOnError: false, displayMode: false });
+        });
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.innerHTML = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function resetProgressData() {
+        if (!confirm("Reset all earned stars and trophies?")) return;
+        LEVELS.forEach(l => progress.stars[l.id] = 0);
+        saveProgress();
+        renderStatusPills();
+        renderLevelCards();
+        showToast("Progress has been reset.");
+    }
+
+    /* =========================================================================
+       MATH HELPERS & GENERATORS (LEVELS 1 TO 6)
+       ========================================================================= */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const randChoice = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    function fmtLin(a, b) {
+        if (a === 0) return b.toString();
+        let ax = a === 1 ? "x" : (a === -1 ? "-x" : a + "x");
+        if (b === 0) return ax;
+        return ax + (b > 0 ? " + " + b : " - " + Math.abs(b));
+    }
+
+    function fmtPoly(a, b, c) {
+        let res = "";
+        if (a !== 0) res += a === 1 ? "x^2" : (a === -1 ? "-x^2" : a + "x^2");
+        if (b !== 0) {
+            let bx = Math.abs(b) === 1 ? "x" : Math.abs(b) + "x";
+            if (res !== "") res += b > 0 ? " + " + bx : " - " + bx;
+            else res += b > 0 ? bx : "-" + bx;
+        }
+        if (c !== 0) {
+            if (res !== "") res += c > 0 ? " + " + c : " - " + Math.abs(c);
+            else res += c.toString();
+        }
+        if (res === "") res = "0";
+        return res;
+    }
+
+    function fmtSign(val) {
+        return val >= 0 ? '+ ' + val : '- ' + Math.abs(val);
+    }
+
+    function fmtSignNonZero(val) {
+        if (val === 0) return '';
+        return val > 0 ? ' + ' + val : ' - ' + Math.abs(val);
+    }
+
+    function fmtSignedTerm(coeff, suffix = "") {
+        if (coeff === 0) return "";
+        if (suffix === "") return coeff > 0 ? `+ ${coeff}` : `- ${Math.abs(coeff)}`;
+        if (Math.abs(coeff) === 1) return coeff > 0 ? `+ ${suffix}` : `- ${suffix}`;
+        return coeff > 0 ? `+ ${coeff}${suffix}` : `- ${Math.abs(coeff)}${suffix}`;
+    }
+
+    function fmtFactor(r) {
+        return r === 0 ? "x" : `(x ${r < 0 ? '+ ' + Math.abs(r) : '- ' + r})`;
+    }
+
+    function fmtSubLin(a, r, b) {
+        let prod = a === 1 ? `${r < 0 ? '(' + r + ')' : r}` :
+                   (a === -1 ? `-${r < 0 ? '(' + r + ')' : r}` : `${a}(${r})`);
+        return `${prod}${fmtSignNonZero(b)}`;
+    }
+
+    function stepRow(label, math) {
+        return `
+        <div class="step-row-flex">
+            <div class="step-label">${label}</div>
+            <div class="step-math">$\\displaystyle ${math}$</div>
+        </div>`;
+    }
+
+    function checkRow(math) {
+        return `<div class="check-math">$\\displaystyle ${math}$</div>`;
+    }
+
+    function checkStatus(isValid) {
+        return `<div class="check-math" style="margin-top: 8px; margin-bottom: 18px;">${isValid ? '<strong style="color:var(--success)">VALID ROOT</strong>' : '<strong style="color:var(--danger)">EXTRANEOUS ROOT</strong>'}</div>`;
+    }
+
+    // LEVEL 1: Linear Radical -> \sqrt{ax+b} + c = d
+    function genL1() {
+        let r = randInt(-10, 10);
+        let D = randInt(-8, 8);
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = D * D - a * r;
+        let c = randChoice([-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10]);
+        let d = D + c;
+
+        let expected = D >= 0 ? [r] : [];
+        let tex = `\\sqrt{${fmtLin(a, b)}} ${fmtSign(c)} = ${d}`;
+
+        let sol = stepRow("Original Equation:", tex);
+        sol += stepRow("Isolate the radical:", `\\sqrt{${fmtLin(a, b)}} = ${d} ${fmtSign(-c)}`);
+        sol += stepRow("", `\\sqrt{${fmtLin(a, b)}} = ${D}`);
+        sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, b)}})^2 = ${D < 0 ? '(' + D + ')' : D}^2`);
+        sol += stepRow("", `${fmtLin(a, b)} = ${D * D}`);
+        let axTerm = a === 1 ? 'x' : (a === -1 ? '-x' : a + 'x');
+        if (b !== 0) {
+            sol += stepRow("", `${axTerm} = ${D * D} ${fmtSign(-b)}`);
+            sol += stepRow("", `${axTerm} = ${D * D - b}`);
+        }
+        if (Math.abs(a) !== 1) {
+            sol += stepRow("", `\\frac{${axTerm}}{${a}} = \\frac{${D * D - b}}{${a}}`);
+        } else if (a === -1) {
+            sol += stepRow("", `\\frac{-x}{-1} = \\frac{${D * D - b}}{-1}`);
+        }
+        sol += stepRow("Possible root:", `x = ${r}`);
+
+        sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+        let ar = a * r;
+        let inner = ar + b;
+        let root = Math.round(Math.sqrt(inner));
+        let finalLHS = root + c;
+
+        sol += checkRow(`\\sqrt{${fmtSubLin(a, r, b)}} ${fmtSign(c)} = ${d}`);
+        if (b !== 0) sol += checkRow(`\\sqrt{${ar}${fmtSignNonZero(b)}} ${fmtSign(c)} = ${d}`);
+        sol += checkRow(`\\sqrt{${inner}} ${fmtSign(c)} = ${d}`);
+        sol += checkRow(`${root} ${fmtSign(c)} = ${d}`);
+        sol += checkRow(`${finalLHS} = ${d}`);
+        sol += checkStatus(finalLHS === d);
+
+        return { level: 1, tex, expected, sol };
+    }
+
+    // LEVEL 2: Scaled Linear Radical -> e\sqrt{ax+b} + c = d
+    function genL2() {
+        let r = randInt(-10, 10);
+        let V = randInt(-5, 5);
+        let e = randChoice([-5,-4,-3,-2,2,3,4,5]);
+        let D = e * V;
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = V * V - a * r;
+        let c = randChoice([-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10]);
+
+        let expected = V >= 0 ? [r] : [];
+        let form = randInt(0, 1);
+        let RHS_val = D + c;
+        let tex = form === 0
+            ? `${e}\\sqrt{${fmtLin(a, b)}} ${fmtSign(c)} = ${RHS_val}`
+            : `${RHS_val} = ${e}\\sqrt{${fmtLin(a, b)}} ${fmtSign(c)}`;
+
+        let sol = stepRow("Original Equation:", tex);
+        if (form === 0) {
+            sol += stepRow("Isolate the radical:", `${e}\\sqrt{${fmtLin(a, b)}} = ${RHS_val} ${fmtSign(-c)}`);
+            sol += stepRow("", `${e}\\sqrt{${fmtLin(a, b)}} = ${D}`);
+            sol += stepRow("", `\\sqrt{${fmtLin(a, b)}} = \\frac{${D}}{${e}}`);
+            sol += stepRow("", `\\sqrt{${fmtLin(a, b)}} = ${V}`);
+        } else {
+            sol += stepRow("Isolate the radical:", `${RHS_val} ${fmtSign(-c)} = ${e}\\sqrt{${fmtLin(a, b)}}`);
+            sol += stepRow("", `${D} = ${e}\\sqrt{${fmtLin(a, b)}}`);
+            sol += stepRow("", `\\frac{${D}}{${e}} = \\sqrt{${fmtLin(a, b)}}`);
+            sol += stepRow("", `${V} = \\sqrt{${fmtLin(a, b)}}`);
+            sol += stepRow("Swap sides:", `\\sqrt{${fmtLin(a, b)}} = ${V}`);
+        }
+
+        sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, b)}})^2 = ${V < 0 ? '(' + V + ')' : V}^2`);
+        sol += stepRow("", `${fmtLin(a, b)} = ${V * V}`);
+        let axTerm = a === 1 ? 'x' : (a === -1 ? '-x' : a + 'x');
+        if (b !== 0) {
+            sol += stepRow("", `${axTerm} = ${V * V} ${fmtSign(-b)}`);
+            sol += stepRow("", `${axTerm} = ${V * V - b}`);
+        }
+        if (Math.abs(a) !== 1) {
+            sol += stepRow("", `\\frac{${axTerm}}{${a}} = \\frac{${V * V - b}}{${a}}`);
+        } else if (a === -1) {
+            sol += stepRow("", `\\frac{-x}{-1} = \\frac{${V * V - b}}{-1}`);
+        }
+        sol += stepRow("Possible root:", `x = ${r}`);
+
+        sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+        let ar = a * r;
+        let inner = ar + b;
+        let root = Math.round(Math.sqrt(inner));
+
+        if (form === 0) {
+            let finalLHS = e * root + c;
+            sol += checkRow(`${e}\\sqrt{${fmtSubLin(a, r, b)}} ${fmtSign(c)} = ${RHS_val}`);
+            if (b !== 0) sol += checkRow(`${e}\\sqrt{${ar}${fmtSignNonZero(b)}} ${fmtSign(c)} = ${RHS_val}`);
+            sol += checkRow(`${e}\\sqrt{${inner}} ${fmtSign(c)} = ${RHS_val}`);
+            sol += checkRow(`${e}(${root}) ${fmtSign(c)} = ${RHS_val}`);
+            sol += checkRow(`${e * root} ${fmtSign(c)} = ${RHS_val}`);
+            sol += checkRow(`${finalLHS} = ${RHS_val}`);
+            sol += checkStatus(finalLHS === RHS_val);
+        } else {
+            let finalRHS = e * root + c;
+            sol += checkRow(`${RHS_val} = ${e}\\sqrt{${fmtSubLin(a, r, b)}} ${fmtSign(c)}`);
+            if (b !== 0) sol += checkRow(`${RHS_val} = ${e}\\sqrt{${ar}${fmtSignNonZero(b)}} ${fmtSign(c)}`);
+            sol += checkRow(`${RHS_val} = ${e}\\sqrt{${inner}} ${fmtSign(c)}`);
+            sol += checkRow(`${RHS_val} = ${e}(${root}) ${fmtSign(c)}`);
+            sol += checkRow(`${RHS_val} = ${e * root} ${fmtSign(c)}`);
+            sol += checkRow(`${RHS_val} = ${finalRHS}`);
+            sol += checkStatus(RHS_val === finalRHS);
+        }
+        return { level: 2, tex, expected, sol };
+    }
+
+    // LEVEL 3: Quadratic Radical -> \sqrt{ax+b} + c = x + d
+    function genL3() {
+        let K = randInt(-10, 10);
+        let r1 = randInt(-10, 10);
+        let r2;
+        do { r2 = randInt(-10, 10); } while (r2 === r1);
+        let S = r1 + r2, P = r1 * r2;
+        let a = 2 * K + S;
+        if (a === 0 || Math.abs(a) > 18) return genL3();
+        let b = K * K - P;
+        let c = randChoice([-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10]);
+        let d = K + c;
+
+        let expected = [];
+        if (r1 + K >= 0) expected.push(r1);
+        if (r2 + K >= 0) expected.push(r2);
+        expected.sort((x, y) => x - y);
+
+        let RHS = fmtLin(1, d);
+        let tex = `\\sqrt{${fmtLin(a, b)}} ${fmtSign(c)} = ${RHS}`;
+
+        let sol = stepRow("Original Equation:", tex);
+        sol += stepRow("Isolate the radical:", `\\sqrt{${fmtLin(a, b)}} = ${RHS} ${fmtSign(-c)}`);
+        sol += stepRow("", `\\sqrt{${fmtLin(a, b)}} = ${fmtLin(1, K)}`);
+        let rhsK = K === 0 ? `x` : `(${fmtLin(1, K)})`;
+        sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, b)}})^2 = ${rhsK}^2`);
+        sol += stepRow("", `${fmtLin(a, b)} = ${fmtPoly(1, 2 * K, K * K)}`);
+        sol += stepRow("", `0 = ${fmtPoly(1, 2 * K, K * K)} ${fmtSignedTerm(-a, 'x')}${fmtSignNonZero(-b)}`);
+        sol += stepRow("", `0 = ${fmtPoly(1, 2 * K - a, K * K - b)}`);
+        sol += stepRow("", `${fmtPoly(1, 2 * K - a, K * K - b)} = 0`);
+        sol += stepRow("Factor:", `${fmtFactor(r1)}${fmtFactor(r2)} = 0`);
+        let roots = [...new Set([r1, r2])].sort((x, y) => x - y);
+        sol += stepRow("Possible roots:", roots.length === 1 ? `x = ${roots[0]}` : `x = ${roots[0]} \\text{ or } x = ${roots[1]}`);
+
+        roots.forEach(r => {
+            sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+            let ar = a * r;
+            let inner = ar + b;
+            let root = Math.round(Math.sqrt(inner));
+            let finalLHS = root + c;
+            let finalRHS = r + d;
+
+            sol += checkRow(`\\sqrt{${fmtSubLin(a, r, b)}} ${fmtSign(c)} = ${r}${fmtSignNonZero(d)}`);
+            if (b !== 0) sol += checkRow(`\\sqrt{${ar}${fmtSignNonZero(b)}} ${fmtSign(c)} = ${finalRHS}`);
+            sol += checkRow(`\\sqrt{${inner}} ${fmtSign(c)} = ${finalRHS}`);
+            sol += checkRow(`${root} ${fmtSign(c)} = ${finalRHS}`);
+            sol += checkRow(`${finalLHS} = ${finalRHS}`);
+            sol += checkStatus(finalLHS === finalRHS);
+        });
+
+        return { level: 3, tex, expected, sol };
+    }
+
+    // LEVEL 4: Scaled Quadratic Radical -> e\sqrt{ax+b} + c = sx + d
+    function genL4() {
+        let attempts = 0;
+        while (attempts < 5000) {
+            let e = randChoice([-5,-4,-3,-2,2,3,4,5]);
+            let e2 = e * e;
+            let s = randChoice([1, -1]);
+            let K = randInt(-10, 10);
+            let r1 = randInt(-10, 10);
+            let r2;
+            do { r2 = randInt(-10, 10); } while (r2 === r1);
+            let S = r1 + r2, P = r1 * r2;
+
+            if ((2 * s * K + S) % e2 === 0 && (K * K - P) % e2 === 0) {
+                let a = (2 * s * K + S) / e2;
+                let b = (K * K - P) / e2;
+                if (a !== 0) {
+                    let c = randChoice([-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9,10]);
+                    let d = K + c;
+
+                    let expected = [];
+                    let v1 = (s * r1 + K) / e;
+                    if (v1 >= 0 && (a * r1 + b) >= 0 && Math.abs(Math.sqrt(a * r1 + b) - v1) < 0.0001) expected.push(r1);
+                    let v2 = (s * r2 + K) / e;
+                    if (v2 >= 0 && (a * r2 + b) >= 0 && Math.abs(Math.sqrt(a * r2 + b) - v2) < 0.0001) expected.push(r2);
+                    expected.sort((x, y) => x - y);
+
+                    let RHS = fmtLin(s, d);
+                    let tex = `${e}\\sqrt{${fmtLin(a, b)}} ${fmtSign(c)} = ${RHS}`;
+
+                    let sol = stepRow("Original Equation:", tex);
+                    sol += stepRow("Isolate the radical:", `${e}\\sqrt{${fmtLin(a, b)}} = ${RHS} ${fmtSign(-c)}`);
+                    sol += stepRow("", `${e}\\sqrt{${fmtLin(a, b)}} = ${fmtLin(s, K)}`);
+
+                    let rhsK = `(${fmtLin(s, K)})`;
+                    sol += stepRow("Square both sides:", `(${e}\\sqrt{${fmtLin(a, b)}})^2 = ${rhsK}^2`);
+                    sol += stepRow("", `${e2}(${fmtLin(a, b)}) = ${fmtPoly(1, 2 * s * K, K * K)}`);
+                    sol += stepRow("", `${fmtLin(e2 * a, e2 * b)} = ${fmtPoly(1, 2 * s * K, K * K)}`);
+                    sol += stepRow("", `0 = ${fmtPoly(1, 2 * s * K, K * K)} ${fmtSignedTerm(-e2 * a, 'x')}${fmtSignNonZero(-e2 * b)}`);
+                    sol += stepRow("", `0 = ${fmtPoly(1, 2 * s * K - e2 * a, K * K - e2 * b)}`);
+                    sol += stepRow("", `${fmtPoly(1, 2 * s * K - e2 * a, K * K - e2 * b)} = 0`);
+                    sol += stepRow("Factor:", `${fmtFactor(r1)}${fmtFactor(r2)} = 0`);
+                    let roots = [...new Set([r1, r2])].sort((x, y) => x - y);
+                    sol += stepRow("Possible roots:", roots.length === 1 ? `x = ${roots[0]}` : `x = ${roots[0]} \\text{ or } x = ${roots[1]}`);
+
+                    roots.forEach(r => {
+                        sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+                        let ar = a * r;
+                        let inner = ar + b;
+                        let root = Math.round(Math.sqrt(inner));
+                        let finalLHS = e * root + c;
+                        let finalRHS = s * r + d;
+
+                        let sstr = s === 1 ? '' : '-';
+                        let rstr = r < 0 ? `(${r})` : r;
+
+                        sol += checkRow(`${e}\\sqrt{${fmtSubLin(a, r, b)}} ${fmtSign(c)} = ${sstr}${rstr}${fmtSignNonZero(d)}`);
+                        if (b !== 0 || s === -1) sol += checkRow(`${e}\\sqrt{${ar}${fmtSignNonZero(b)}} ${fmtSign(c)} = ${s * r}${fmtSignNonZero(d)}`);
+                        sol += checkRow(`${e}\\sqrt{${inner}} ${fmtSign(c)} = ${finalRHS}`);
+                        sol += checkRow(`${e}(${root}) ${fmtSign(c)} = ${finalRHS}`);
+                        sol += checkRow(`${e * root} ${fmtSign(c)} = ${finalRHS}`);
+                        sol += checkRow(`${finalLHS} = ${finalRHS}`);
+                        sol += checkStatus(finalLHS === finalRHS);
+                    });
+
+                    return { level: 4, tex, expected, sol };
+                }
+            }
+            attempts++;
+        }
+        return genL3();
+    }
+
+    // LEVEL 5: Linear Double Radical -> \sqrt{ax+b} +/- \sqrt{ax+d} = K
+    function genL5() {
+        let r = randInt(-10, 10);
+        let s = randChoice([1, -1]);
+        let V1 = randInt(0, 5);
+        let V2 = randInt(0, 5);
+        if (V1 === V2) return genL5();
+        let K0 = V1 + s * V2;
+        if (K0 === 0) return genL5();
+
+        let a = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+        let b = V1 * V1 - a * r;
+        let d = V2 * V2 - a * r;
+
+        let isExtraneous = Math.random() < 0.25;
+        let displayK = isExtraneous ? -K0 : K0;
+        let expected = isExtraneous ? [] : [r];
+
+        let opSign = s === 1 ? '+' : '-';
+        let oppSign = s === 1 ? '-' : '+';
+        let tex = `\\sqrt{${fmtLin(a, b)}} ${opSign} \\sqrt{${fmtLin(a, d)}} = ${displayK}`;
+
+        let K2 = displayK * displayK;
+        let W = 2 * s * displayK; // moves to LHS as W\sqrt{ax+d}
+        let crossCoeff = -W;      // on RHS when squaring (displayK - s\sqrt{...})^2
+        let M = (K2 + d - b) / W; // exact integer
+
+        let sol = stepRow("Original Equation:", tex);
+        sol += stepRow("Isolate one radical:", `\\sqrt{${fmtLin(a, b)}} = ${displayK} ${oppSign} \\sqrt{${fmtLin(a, d)}}`);
+        sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, b)}})^2 = (${displayK} ${oppSign} \\sqrt{${fmtLin(a, d)}})^2`);
+        sol += stepRow("", `${fmtLin(a, b)} = ${K2} ${fmtSignedTerm(crossCoeff, `\\sqrt{${fmtLin(a, d)}}`)} + (${fmtLin(a, d)})`);
+        sol += stepRow("", `${fmtLin(a, b)} = ${fmtLin(a, K2 + d)} ${fmtSignedTerm(crossCoeff, `\\sqrt{${fmtLin(a, d)}}`)}`);
+        sol += stepRow("Combine & isolate:", `${b} = ${K2 + d} ${fmtSignedTerm(crossCoeff, `\\sqrt{${fmtLin(a, d)}}`)}`);
+        sol += stepRow("", `${W}\\sqrt{${fmtLin(a, d)}} = ${K2 + d} ${fmtSign(-b)}`);
+        sol += stepRow("", `${W}\\sqrt{${fmtLin(a, d)}} = ${K2 + d - b}`);
+        sol += stepRow("", `\\sqrt{${fmtLin(a, d)}} = \\frac{${K2 + d - b}}{${W}}`);
+        sol += stepRow("", `\\sqrt{${fmtLin(a, d)}} = ${M}`);
+        sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, d)}})^2 = ${M < 0 ? '(' + M + ')' : M}^2`);
+        sol += stepRow("", `${fmtLin(a, d)} = ${M * M}`);
+        let axTerm = a === 1 ? 'x' : (a === -1 ? '-x' : a + 'x');
+        if (d !== 0) {
+            sol += stepRow("", `${axTerm} = ${M * M} ${fmtSign(-d)}`);
+            sol += stepRow("", `${axTerm} = ${M * M - d}`);
+        }
+        if (Math.abs(a) !== 1) {
+            sol += stepRow("", `\\frac{${axTerm}}{${a}} = \\frac{${M * M - d}}{${a}}`);
+        } else if (a === -1) {
+            sol += stepRow("", `\\frac{-x}{-1} = \\frac{${M * M - d}}{-1}`);
+        }
+        sol += stepRow("Possible root:", `x = ${r}`);
+
+        sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+        let ar = a * r;
+        let inner1 = ar + b;
+        let inner2 = ar + d;
+        let root1 = Math.round(Math.sqrt(inner1));
+        let root2 = Math.round(Math.sqrt(inner2));
+        let finalLHS = root1 + s * root2;
+
+        sol += checkRow(`\\sqrt{${fmtSubLin(a, r, b)}} ${opSign} \\sqrt{${fmtSubLin(a, r, d)}} = ${displayK}`);
+        sol += checkRow(`\\sqrt{${ar}${fmtSignNonZero(b)}} ${opSign} \\sqrt{${ar}${fmtSignNonZero(d)}} = ${displayK}`);
+        sol += checkRow(`\\sqrt{${inner1}} ${opSign} \\sqrt{${inner2}} = ${displayK}`);
+        sol += checkRow(`${root1} ${opSign} ${root2} = ${displayK}`);
+        sol += checkRow(`${finalLHS} = ${displayK}`);
+        sol += checkStatus(finalLHS === displayK);
+
+        return { level: 5, tex, expected, sol };
+    }
+
+    // LEVEL 6: Quadratic Double Radical -> \sqrt{ax+b} +/- \sqrt{cx+d} = K (a != c)
+    function genL6() {
+        let attempts = 0;
+        while (attempts < 5000) {
+            let s = randChoice([1, -1]);
+            let m = randChoice([1, -1]);
+            let K = randChoice([-5,-4,-3,-2,-1,1,2,3,4,5]);
+            let n = randInt(-6, 6);
+            let r1 = randInt(-10, 10);
+            let r2;
+            do { r2 = randInt(-10, 10); } while (r2 === r1);
+
+            let c = 2 * m * n + r1 + r2;
+            let d = n * n - r1 * r2;
+            let a = c - 2 * s * m * K;
+            let b = K * K + d - 2 * s * n * K;
+
+            if (a !== 0 && c !== 0 && a !== c && Math.abs(a) <= 12 && Math.abs(c) <= 12 && Math.abs(b) <= 60 && Math.abs(d) <= 60) {
+                let roots = [r1, r2].sort((x, y) => x - y);
+                let expected = [];
+                roots.forEach(r => {
+                    let v1 = Math.round(Math.sqrt(a * r + b));
+                    let v2 = Math.round(Math.sqrt(c * r + d));
+                    if (v1 + s * v2 === K) expected.push(r);
+                });
+
+                let opSign = s === 1 ? '+' : '-';
+                let oppSign = s === 1 ? '-' : '+';
+                let tex = `\\sqrt{${fmtLin(a, b)}} ${opSign} \\sqrt{${fmtLin(c, d)}} = ${K}`;
+
+                let K2 = K * K;
+                let W = 2 * s * K;
+                let crossCoeff = -W;
+                let p = c - a;
+                let q = K2 + d - b;
+
+                let sol = stepRow("Original Equation:", tex);
+                sol += stepRow("Isolate one radical:", `\\sqrt{${fmtLin(a, b)}} = ${K} ${oppSign} \\sqrt{${fmtLin(c, d)}}`);
+                sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(a, b)}})^2 = (${K} ${oppSign} \\sqrt{${fmtLin(c, d)}})^2`);
+                sol += stepRow("", `${fmtLin(a, b)} = ${K2} ${fmtSignedTerm(crossCoeff, `\\sqrt{${fmtLin(c, d)}}`)} + (${fmtLin(c, d)})`);
+                sol += stepRow("", `${fmtLin(a, b)} = ${fmtLin(c, K2 + d)} ${fmtSignedTerm(crossCoeff, `\\sqrt{${fmtLin(c, d)}}`)}`);
+                sol += stepRow("Isolate remaining radical:", `${W}\\sqrt{${fmtLin(c, d)}} = ${fmtLin(c, K2 + d)} ${fmtSignedTerm(-a, 'x')}${fmtSignNonZero(-b)}`);
+                sol += stepRow("", `${W}\\sqrt{${fmtLin(c, d)}} = ${fmtLin(p, q)}`);
+                sol += stepRow("", `\\sqrt{${fmtLin(c, d)}} = \\frac{${fmtLin(p, q)}}{${W}}`);
+                sol += stepRow("", `\\sqrt{${fmtLin(c, d)}} = ${fmtLin(m, n)}`);
+
+                let rhsMN = (m === 1 && n === 0) ? `x` : `(${fmtLin(m, n)})`;
+                sol += stepRow("Square both sides:", `(\\sqrt{${fmtLin(c, d)}})^2 = ${rhsMN}^2`);
+                sol += stepRow("", `${fmtLin(c, d)} = ${fmtPoly(1, 2 * m * n, n * n)}`);
+                sol += stepRow("", `0 = ${fmtPoly(1, 2 * m * n, n * n)} ${fmtSignedTerm(-c, 'x')}${fmtSignNonZero(-d)}`);
+                sol += stepRow("", `0 = ${fmtPoly(1, 2 * m * n - c, n * n - d)}`);
+                sol += stepRow("", `${fmtPoly(1, 2 * m * n - c, n * n - d)} = 0`);
+                sol += stepRow("Factor:", `${fmtFactor(roots[0])}${fmtFactor(roots[1])} = 0`);
+                sol += stepRow("Possible roots:", `x = ${roots[0]} \\text{ or } x = ${roots[1]}`);
+
+                roots.forEach(r => {
+                    sol += `<div class="check-title"><strong>Check $x = ${r}$:</strong></div>`;
+                    let ar = a * r, cr = c * r;
+                    let inner1 = ar + b, inner2 = cr + d;
+                    let root1 = Math.round(Math.sqrt(inner1));
+                    let root2 = Math.round(Math.sqrt(inner2));
+                    let finalLHS = root1 + s * root2;
+
+                    sol += checkRow(`\\sqrt{${fmtSubLin(a, r, b)}} ${opSign} \\sqrt{${fmtSubLin(c, r, d)}} = ${K}`);
+                    sol += checkRow(`\\sqrt{${ar}${fmtSignNonZero(b)}} ${opSign} \\sqrt{${cr}${fmtSignNonZero(d)}} = ${K}`);
+                    sol += checkRow(`\\sqrt{${inner1}} ${opSign} \\sqrt{${inner2}} = ${K}`);
+                    sol += checkRow(`${root1} ${opSign} ${root2} = ${K}`);
+                    sol += checkRow(`${finalLHS} = ${K}`);
+                    sol += checkStatus(finalLHS === K);
+                });
+
+                return { level: 6, tex, expected, sol };
+            }
+            attempts++;
+        }
+        return genL5();
+    }
+
+    const rawGenerators = {
+        1: genL1,
+        2: genL2,
+        3: genL3,
+        4: genL4,
+        5: genL5,
+        6: genL6
+    };
+
+    // Rare "No solution" rule:
+    // Whenever a generated problem has no solution, generate U ~ Uniform(0, 1);
+    // proceed only if U > 0.75, otherwise regenerate.
+    function generateLevelProblem(lvl) {
+        let safety = 0;
+        while (safety < 300) {
+            let prob = rawGenerators[lvl]();
+            if (prob.expected.length === 0) {
+                if (Math.random() > 0.75) {
+                    return prob;
+                }
+            } else {
+                return prob;
+            }
+            safety++;
+        }
+        return rawGenerators[lvl]();
+    }
+
+    /* =========================================================================
+       APP LOGIC
+       ========================================================================= */
+    let currentMode = 'practice';
+    let activePool = [1];
+    let activePoolLabel = '';
+    let practiceData = null;
+    let practiceTries = 0;
+    let practiceDone = false;
+
+    let testData = [], testStartTime = null, testEndTime = null, testScore = 0;
+
+    function renderMath() {
+        if (typeof katex === 'undefined') return;
+        document.querySelectorAll('.math').forEach(el => {
+            let t = el.getAttribute('data-tex') || el.innerText;
+            if (t) katex.render(t, el, { throwOnError: false, displayMode: true });
+        });
+    }
+
+    function renderMathInElement(el) {
+        if (typeof katex === 'undefined') return;
+        let html = el.innerHTML;
+        html = html.replace(/\$(.*?)\$/g, (match, tex) => {
+            try { return katex.renderToString(tex, { throwOnError: false }); }
+            catch (e) { return match; }
+        });
+        el.innerHTML = html;
+    }
+
+    function switchMode(mode) {
+        currentMode = mode;
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab')[mode === 'practice' ? 0 : 1].classList.add('active');
+        document.getElementById(mode + '-section').classList.add('active');
+    }
+
+    function checkUserAnswer(val, expectedArr) {
+        val = val.trim().toLowerCase().replace(/\s+/g, ' ');
+        if (expectedArr.length === 0) {
+            return val === "no solution";
+        }
+        if (val === "no solution") return false;
+
+        let parts = val.split(/\s+or\s+/);
+        let userArr = [];
+        for (let p of parts) {
+            let parsed = parseInt(p.trim(), 10);
+            if (isNaN(parsed) || p.trim() !== parsed.toString()) return false;
+            userArr.push(parsed);
+        }
+        userArr.sort((a, b) => a - b);
+
+        if (userArr.length !== expectedArr.length) return false;
+        for (let i = 0; i < userArr.length; i++) {
+            if (userArr[i] !== expectedArr[i]) return false;
+        }
+        return true;
+    }
+
+    /* --- PRACTICE MODE --- */
+    function selectSingleLevel(lvlId) {
+        activePool = [lvlId];
+        activePoolLabel = '';
+        openPracticeWorkspace();
+    }
+
+    function startRandomPractice(pool, label) {
+        activePool = pool;
+        activePoolLabel = label;
+        openPracticeWorkspace();
+    }
+
+    function openPracticeWorkspace() {
+        document.getElementById('practiceDashboard').style.display = 'none';
+        document.getElementById('practiceWorkspace').style.display = 'block';
+        renderStatusPills();
+        generatePracticeQuestion();
+    }
+
+    function backToLevels() {
+        document.getElementById('practiceWorkspace').style.display = 'none';
+        document.getElementById('practiceDashboard').style.display = 'block';
+        renderStatusPills();
+        renderLevelCards();
+    }
+
+    function renderWorkspaceLevelStars(lvlId) {
+        const container = document.getElementById('practiceLevelStars');
+        const count = progress.stars[lvlId] || 0;
+        let html = '';
+        for (let i = 1; i <= MAX_STARS_PER_LEVEL; i++) {
+            html += starSVG(i <= count, 20);
+        }
+        container.innerHTML = html;
+    }
+
+    function generatePracticeQuestion() {
+        let lvl = randChoice(activePool);
+        practiceData = generateLevelProblem(lvl);
+        practiceTries = 0;
+        practiceDone = false;
+
+        const lvlInfo = LEVELS.find(l => l.id === practiceData.level);
+        const badgePrefix = activePoolLabel ? `${activePoolLabel} • ` : '';
+        document.getElementById('practiceLevelBadge').innerText = `${badgePrefix}Level ${lvlInfo.id}: ${lvlInfo.name}`;
+        renderWorkspaceLevelStars(practiceData.level);
+
+        const probEl = document.getElementById('practiceProblemText');
+        probEl.setAttribute('data-tex', practiceData.tex);
+        if (typeof katex !== 'undefined') {
+            katex.render(practiceData.tex, probEl, { throwOnError: false, displayMode: true });
+        }
+
+        const ansInput = document.getElementById('practiceAns');
+        ansInput.value = '';
+        ansInput.disabled = false;
+        ansInput.focus();
+
+        document.getElementById('practiceCheckBtn').disabled = false;
+        document.getElementById('practiceMsg').innerHTML = '';
+        document.getElementById('practiceSolution').style.display = 'none';
+    }
+
+    function awardStarForLevel(lvlId) {
+        const oldTotal = getTotalStars();
+        const currentLvlStars = progress.stars[lvlId] || 0;
+
+        if (currentLvlStars < MAX_STARS_PER_LEVEL) {
+            progress.stars[lvlId] = currentLvlStars + 1;
+            saveProgress();
+            const newTotal = getTotalStars();
+
+            renderStatusPills();
+            renderWorkspaceLevelStars(lvlId);
+
+            if (oldTotal < 18 && newTotal >= 18) {
+                playSound('trophy');
+                showToast("Gold Trophy Unlocked! All 18 Stars Earned!");
+            } else if (oldTotal < 12 && newTotal >= 12) {
+                playSound('trophy');
+                showToast("Silver Trophy Unlocked! (12 / 18 Stars)");
+            } else if (oldTotal < 6 && newTotal >= 6) {
+                playSound('trophy');
+                showToast("Bronze Trophy Unlocked! (6 / 18 Stars)");
+            } else {
+                playSound('correct');
+                showToast(`+1 Star earned for Level ${lvlId}! (${progress.stars[lvlId]}/${MAX_STARS_PER_LEVEL})`);
+            }
+        } else {
+            playSound('correct');
+        }
+    }
+
+    function practiceEval() {
+        if (practiceDone || !practiceData) return;
+        let val = document.getElementById('practiceAns').value;
+
+        // Allow blank submission to immediately review the solution
+        if (val.trim() === '') {
+            playSound('reveal');
+            document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--primary);">Solution revealed for review. Study the steps below!</span>';
+            showPracticeSolution();
+            return;
+        }
+
+        let isCorrect = checkUserAnswer(val, practiceData.expected);
+
+        if (isCorrect) {
+            document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--success);">Correct! Well done!</span>';
+            awardStarForLevel(practiceData.level);
+            showPracticeSolution();
+        } else {
+            practiceTries++;
+            playSound('wrong');
+            if (practiceTries === 1) {
+                document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--danger);">Not quite right. Give it another try, or clear and submit to review the solution.</span>';
+            } else {
+                document.getElementById('practiceMsg').innerHTML = '<span style="color:var(--danger);">Incorrect. Review the step-by-step solution below.</span>';
+                showPracticeSolution();
+            }
+        }
+    }
+
+    function showPracticeSolution() {
+        practiceDone = true;
+        document.getElementById('practiceAns').disabled = true;
+        document.getElementById('practiceCheckBtn').disabled = true;
+        let sol = document.getElementById('practiceSolution');
+        sol.style.display = 'block';
+
+        let expectedStr = practiceData.expected.length === 0 ? "No solution" : practiceData.expected.join(" OR ");
+        sol.innerHTML = `<h4>Detailed Solution</h4>${practiceData.sol}<div class="final-answer-box">Final Answer: ${expectedStr}</div>`;
+        renderMathInElement(sol);
+    }
+
+    /* --- TEST MODE --- */
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startTest() {
+        let name = document.getElementById('studentName').value.trim();
+        if (!name) return alert("Please enter your name!");
+
+        let selected = Array.from(document.querySelectorAll('#testTopics input:checked')).map(cb => parseInt(cb.value, 10));
+        if (selected.length === 0) return alert("Please select at least one test level.");
+
+        let multiplier = parseInt(document.getElementById('testMultiplier').value, 10);
+        testData = [];
+
+        selected.forEach(lvl => {
+            for (let i = 0; i < multiplier; i++) {
+                testData.push(generateLevelProblem(lvl));
+            }
+        });
+
+        shuffleArray(testData);
+        testStartTime = new Date();
+
+        let html = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+            <h2 style="margin:0; font-size: 1.35rem; color: var(--text-main);">Exam in Progress (${testData.length} Questions)</h2>
+            <button class="pill-btn btn-coral" onclick="resetTest()">Abort Exam</button>
+        </div>`;
+
+        testData.forEach((q, i) => {
+            const lvlInfo = LEVELS.find(l => l.id === q.level);
+            html += `
+            <div class="test-question" id="test-q-${i}">
+                <h3>Question ${i + 1} <span style="font-size:0.82em; color:var(--text-muted); font-weight:600;">(Level ${q.level}: ${lvlInfo.name})</span></h3>
+                <div class="problem-tex math" data-tex="${q.tex}"></div>
+                <div style="text-align:center;">
+                    <input type="text" id="test-ans-${i}" placeholder="Your Answer (e.g. 5, -2 OR 3, No solution)">
+                </div>
+                <div id="test-res-${i}" class="solution-steps"></div>
+            </div>`;
+        });
+
+        html += `<div style="text-align:center; margin-top: 24px;"><button class="btn-primary" id="submitTestBtn" onclick="submitTest()">Submit Exam</button></div>`;
+
+        document.getElementById('testContainer').innerHTML = html;
+        document.getElementById('testSetup').style.display = 'none';
+        document.getElementById('testContainer').style.display = 'block';
+        renderMath();
+    }
+
+    function resetTest() {
+        if (!confirm("Quit current test?")) return;
+        document.getElementById('testSetup').style.display = 'block';
+        document.getElementById('testContainer').style.display = 'none';
+        document.getElementById('testContainer').innerHTML = '';
+    }
+
+    function submitTest() {
+        if (!confirm("Are you ready to submit?")) return;
+        testEndTime = new Date();
+        testScore = 0;
+
+        testData.forEach((q, i) => {
+            let inputEl = document.getElementById(`test-ans-${i}`);
+            let val = inputEl.value;
+            let isCorrect = (val.trim() === '') ? false : checkUserAnswer(val, q.expected);
+
+            if (isCorrect) testScore++;
+            inputEl.disabled = true;
+
+            let res = document.getElementById(`test-res-${i}`);
+            res.style.display = 'block';
+            res.style.borderLeftColor = isCorrect ? 'var(--success)' : 'var(--danger)';
+
+            let expStr = q.expected.length === 0 ? "No solution" : q.expected.join(" OR ");
+            let userStr = val.trim() === '' ? "(Empty)" : val;
+
+            res.innerHTML = `
+                <p style="font-size:1.05em; margin:0 0 6px 0;"><strong>Your Answer:</strong> ${userStr} ${isCorrect ? '<span style="color:var(--success)">&#10004;</span>' : '<span style="color:var(--danger)">&#10008;</span>'}</p>
+                <p style="font-size:1.05em; margin:0 0 14px 0; color:${isCorrect ? 'var(--success)' : 'var(--danger)'}"><strong>Expected:</strong> ${expStr}</p>
+                <h4>Step-by-Step Solution</h4>
+                ${q.sol}
+            `;
+            renderMathInElement(res);
+        });
+
+        document.getElementById('submitTestBtn').style.display = 'none';
+
+        let header = document.createElement('div');
+        header.id = 'testResultsHeader';
+        header.innerHTML = `
+            <h2>Exam Completed!</h2>
+            <p style="color:var(--primary); font-size:1.8rem; font-weight:800; margin: 4px 0 18px;">Score: ${testScore} / ${testData.length}</p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="viewCertificate()">Download Certificate</button>
+                <button class="pill-btn btn-outline" onclick="resetTest()">Start New Test</button>
+            </div>
+        `;
+        document.getElementById('testContainer').prepend(header);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function viewCertificate() {
+        let name = document.getElementById('studentName').value.trim() || "Student";
+
+        let canvas = document.createElement('canvas');
+        canvas.width = 900;
+        canvas.height = 650;
+        let ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.lineWidth = 14;
+        ctx.strokeStyle = "#4f46e5";
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#f59e0b";
+        ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+        ctx.textAlign = "center";
+
+        ctx.fillStyle = "#4f46e5";
+        ctx.font = "bold 48px Arial";
+        ctx.fillText("CERTIFICATE OF MASTERY", canvas.width / 2, 130);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "italic 24px Arial";
+        ctx.fillText("This proudly certifies that", canvas.width / 2, 215);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 46px Arial";
+        ctx.fillText(name.toUpperCase(), canvas.width / 2, 285);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "22px Arial";
+        ctx.fillText("has completed the Radical Equations Master Assessment", canvas.width / 2, 355);
+
+        ctx.fillStyle = "#eef2ff";
+        ctx.beginPath();
+        ctx.roundRect(canvas.width / 2 - 160, 405, 320, 62, 31);
+        ctx.fill();
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#4f46e5";
+        ctx.font = "bold 28px Arial";
+        ctx.fillText(`Score: ${testScore} / ${testData.length}`, canvas.width / 2, 446);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#64748b";
+        ctx.font = "17px Arial";
+
+        let startStr = testStartTime.toLocaleDateString() + " at " + testStartTime.toLocaleTimeString();
+        let endStr = testEndTime.toLocaleDateString() + " at " + testEndTime.toLocaleTimeString();
+        ctx.fillText(`Started: ${startStr}`, 95, 550);
+        ctx.fillText(`Finished: ${endStr}`, 95, 580);
+
+        let link = document.createElement('a');
+        link.download = `Radical_Mastery_${name.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProgress();
+        renderStatusPills();
+        renderLevelCards();
+
+        const ansInput = document.getElementById('practiceAns');
+        ansInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                if (!practiceDone) practiceEval();
+                else generatePracticeQuestion();
+            }
+        });
+    });
+
+    window.addEventListener('load', () => {
+        renderCardFormulas();
+    });
+</script>
+
+</body>
+</html>
